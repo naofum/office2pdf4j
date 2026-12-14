@@ -11,7 +11,7 @@
 
     <name>office2pdf4j</name>
     <description>Excel, PowerPoint and Word to PDF conversion library for Java without office suites</description>
-    <url>https://github.com/naofum/xlsx2pdf4j</url>
+    <url>https://github.com/naofum/office2pdf4j</url>
 
     <licenses>
         <license>
@@ -30,15 +30,15 @@
     </developers>
 
     <scm>
-        <url>https://github.com/naofum/xlsx2pdf4j</url>
-        <connection>scm:git:https://github.com/naofum/xlsx2pdf4j.git</connection>
-        <developerConnection>scm:git:git@github.com:naofum/xlsx2pdf4j.git</developerConnection>
+        <url>https://github.com/naofum/office2pdf4j</url>
+        <connection>scm:git:https://github.com/naofum/office2pdf4j.git</connection>
+        <developerConnection>scm:git:git@github.com:naofum/office2pdf4j.git</developerConnection>
         <tag>HEAD</tag>
     </scm>
 
     <issueManagement>
         <system>GitHub</system>
-        <url>https://github.com/naofum/xlsx2pdf4j/issues</url>
+        <url>https://github.com/naofum/office2pdf4j/issues</url>
     </issueManagement>
 
     <properties>
