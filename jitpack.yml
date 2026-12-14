@@ -1,4 +1,0 @@
-jdk:
-  - openjdk17
-install:
-  - sh ./mvnw -B -DskipTests install

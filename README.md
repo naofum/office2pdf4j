@@ -1,6 +1,8 @@
-# xlsx2pdf4j
+# office2pdf4j
 
 Excel（`.xlsx` / `.xlsm`）、PowerPoint（`.pptx` / `.pptm`）、Word（`.docx` / `.docm`）を Office / LibreOffice に依存せず PDF に変換する Java ライブラリです。
+
+> 本ライブラリは Microsoft Office とは無関係の、独立したオープンソースプロジェクトです。
 
 - 入力: `.xlsx` / `.xlsm` / `.pptx` / `.pptm` / `.docx` / `.docm`（マクロは無視）
 - 出力: ページ単位のラスタ画像、またはPowerPoint・Wordのベクター出力（オプトイン）を埋め込んだ PDF
@@ -18,50 +20,51 @@ GitHub Actions では Windows 上の全テストと、Linux 上のコンパイ�
 
 ## 使い方
 
-JitPack から取得できます。Maven Central には公開していません。
+Maven Central から取得できます。
 
-Maven のリポジトリ設定:
-
-```xml
-<repositories>
-    <repository>
-        <id>jitpack.io</id>
-        <url>https://jitpack.io</url>
-    </repository>
-</repositories>
-```
-
-依存関係:
+Maven:
 
 ```xml
 <dependency>
-    <groupId>com.github.naofum</groupId>
-    <artifactId>xlsx2pdf4j</artifactId>
-    <version>v1.2.1</version>
+    <groupId>io.github.naofum</groupId>
+    <artifactId>office2pdf4j</artifactId>
+    <version>2.0.0</version>
 </dependency>
 ```
 
 Gradle:
 
 ```groovy
-repositories {
-    maven { url 'https://jitpack.io' }
-}
-
 dependencies {
-    implementation 'com.github.naofum:xlsx2pdf4j:v1.2.1'
+    implementation 'io.github.naofum:office2pdf4j:2.0.0'
 }
 ```
 
-DOCX対応、行高の自動拡張、`applyBorder` 未設定時の罫線表示、PDFメタデータ設定、PDFしおり、PowerPoint・Wordベクター出力、`normAutofit` 対応を含む `v1.2.1` は、タグ作成後にJitPackから取得できます。JitPackのMavenを3.9.11に固定するため、Maven Wrapperを同梱しています。
+### 1.x からの移行
+
+2.0.0 で、ライブラリ名・座標・パッケージ名を変更しました。
+
+| 項目 | 1.x | 2.0.0 |
+|---|---|---|
+| 配布 | JitPack | Maven Central |
+| 座標 | `com.github.naofum:xlsx2pdf4j` | `io.github.naofum:office2pdf4j` |
+| パッケージ | `io.github.naofum.office2pdf4j` | `io.github.naofum.office2pdf4j` |
+| 共通例外 | `Xlsx2PdfException` | `Office2PdfException` |
+
+- `import io.github.naofum.office2pdf4j.` を `import io.github.naofum.office2pdf4j.` に置き換えてください。クラス名（`Xlsx2Pdf`、`Pptx2Pdf`、`Docx2Pdf` など）は変わりません。
+- `Xlsx2PdfException`、`Pptx2PdfException`、`Docx2PdfException` は共通の基底クラス `Office2PdfException` を継承します。1.x では `Pptx2PdfException` と `Docx2PdfException` が `Xlsx2PdfException` を継承していたため、全形式の例外を `Xlsx2PdfException` で受けていた場合は `Office2PdfException` に変更してください。
+- 例外の発生箇所は `Office2PdfException.pageName()` で取得できます。形式ごとに `Xlsx2PdfException.sheetName()`、`Pptx2PdfException.slideName()` も使えます。
+- PDFの Creator / Producer の既定値は `office2pdf4j` になりました。
+- JPMS の自動モジュール名は `io.github.naofum.office2pdf4j` です。
+- 1.x（`v1.2.1` 以前）は引き続き JitPack から取得できます。
 
 Java:
 
 ```java
-import com.github.naofum.xlsx2pdf4j.api.ConversionOptions;
-import com.github.naofum.xlsx2pdf4j.api.ConversionResult;
-import com.github.naofum.xlsx2pdf4j.api.TextLayerMode;
-import com.github.naofum.xlsx2pdf4j.api.Xlsx2Pdf;
+import io.github.naofum.office2pdf4j.api.ConversionOptions;
+import io.github.naofum.office2pdf4j.api.ConversionResult;
+import io.github.naofum.office2pdf4j.api.TextLayerMode;
+import io.github.naofum.office2pdf4j.api.Xlsx2Pdf;
 
 import java.nio.file.Path;
 
@@ -81,9 +84,9 @@ System.out.println(result.warnings());
 PowerPoint:
 
 ```java
-import com.github.naofum.xlsx2pdf4j.api.Pptx2Pdf;
-import com.github.naofum.xlsx2pdf4j.api.PptxConversionOptions;
-import com.github.naofum.xlsx2pdf4j.api.PptxConversionResult;
+import io.github.naofum.office2pdf4j.api.Pptx2Pdf;
+import io.github.naofum.office2pdf4j.api.PptxConversionOptions;
+import io.github.naofum.office2pdf4j.api.PptxConversionResult;
 
 PptxConversionResult result = Pptx2Pdf.convert(
         Path.of("slides.pptx"),
@@ -115,9 +118,9 @@ Pptx2Pdf.convert(input, output,
 Word:
 
 ```java
-import com.github.naofum.xlsx2pdf4j.api.Docx2Pdf;
-import com.github.naofum.xlsx2pdf4j.api.DocxConversionOptions;
-import com.github.naofum.xlsx2pdf4j.api.DocxConversionResult;
+import io.github.naofum.office2pdf4j.api.Docx2Pdf;
+import io.github.naofum.office2pdf4j.api.DocxConversionOptions;
+import io.github.naofum.office2pdf4j.api.DocxConversionResult;
 
 DocxConversionResult result = Docx2Pdf.convert(
         Path.of("document.docx"),
@@ -150,8 +153,8 @@ Docx2Pdf.convert(input, output,
 `PdfMetadata` でPDFのタイトル、作成者、件名などを指定できます。すべてのフィールドは任意です。
 
 ```java
-import com.github.naofum.xlsx2pdf4j.api.PdfMetadata;
-import com.github.naofum.xlsx2pdf4j.api.ConversionOptions;
+import io.github.naofum.office2pdf4j.api.PdfMetadata;
+import io.github.naofum.office2pdf4j.api.ConversionOptions;
 
 import java.time.Instant;
 
@@ -161,7 +164,7 @@ PdfMetadata metadata = PdfMetadata.builder()
         .subject("2026年11月度")
         .keywords("報告書, 月次")
         .creator("社内システム")
-        .producer("xlsx2pdf4j")
+        .producer("office2pdf4j")
         .creationDate(Instant.parse("2026-11-20T00:00:00Z"))
         .modificationDate(Instant.parse("2026-11-20T00:00:00Z"))
         .build();
@@ -177,7 +180,7 @@ Xlsx2Pdf.convert(input, output,
 未指定時の動作は従来どおりです。
 
 - `title`: 入力ファイル名
-- `creator` / `producer`: `xlsx2pdf4j`
+- `creator` / `producer`: `office2pdf4j`
 - `author` / `subject` / `keywords` / 日時: 未設定
 
 ### PDFしおり
@@ -431,8 +434,8 @@ PDFのメタデータとしおりは、`PdfMetadataTest` と `PdfBookmarksTest` 
 再生成:
 
 ```powershell
-mvn -q test-compile exec:java "-Dexec.classpathScope=test" "-Dexec.mainClass=com.github.naofum.xlsx2pdf4j.ValidationWorkbookGenerator"
-mvn -q test-compile exec:java "-Dexec.classpathScope=test" "-Dexec.mainClass=com.github.naofum.xlsx2pdf4j.UnsupportedShapesWorkbookGenerator"
+mvn -q test-compile exec:java "-Dexec.classpathScope=test" "-Dexec.mainClass=io.github.naofum.office2pdf4j.ValidationWorkbookGenerator"
+mvn -q test-compile exec:java "-Dexec.classpathScope=test" "-Dexec.mainClass=io.github.naofum.office2pdf4j.UnsupportedShapesWorkbookGenerator"
 ```
 
 ### golden PDF
@@ -456,11 +459,30 @@ mvn -Dtest=PptxGoldenPdfComparisonTest test
 差分画像が不要な場合:
 
 ```powershell
-mvn -Dtest=GoldenPdfComparisonTest "-Dxlsx2pdf4j.diffImages=false" test
-mvn -Dtest=PptxGoldenPdfComparisonTest "-Dxlsx2pdf4j.diffImages=false" test
+mvn -Dtest=GoldenPdfComparisonTest "-Doffice2pdf4j.diffImages=false" test
+mvn -Dtest=PptxGoldenPdfComparisonTest "-Doffice2pdf4j.diffImages=false" test
 ```
 
 golden は Excel / PowerPoint のバージョン、プリンタードライバー、フォント環境に依存します。再生成した場合はページ数と差分を確認してください。
+
+## リリース（メンテナー向け）
+
+`v*` タグをpushすると、GitHub Actions の `Release` ワークフローが Windows で全テストを実行し、成功後に Maven Central へ公開します。
+
+必要な GitHub Secrets:
+
+| Secret | 内容 |
+|---|---|
+| `CENTRAL_TOKEN_USERNAME` | Central Portal のユーザートークン（ユーザー名） |
+| `CENTRAL_TOKEN_PASSWORD` | Central Portal のユーザートークン（パスワード） |
+| `GPG_PRIVATE_KEY` | 署名用 GPG 秘密鍵（ASCII armor） |
+| `GPG_PASSPHRASE` | GPG 秘密鍵のパスフレーズ |
+
+ローカルから公開する場合は、`~/.m2/settings.xml` に server id `central` のトークンを設定して実行します。
+
+```powershell
+.\mvnw.cmd -Prelease -DskipTests deploy
+```
 
 ## ライセンス
 
